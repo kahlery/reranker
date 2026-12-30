@@ -50,7 +50,7 @@ def read_queries() -> dict[str, dict[str, str]]:
     for name, lines in stream_tar(f"{MSMARCO}/queries.tar.gz"):
         if name.endswith(".tsv"):
             split = name.split(".")[1]  # queries.train.tsv, queries.dev.tsv, queries.eval.tsv
-            splits[split] = dict(line.rstrip("\n").split("\t", 1) for line in lines)
+            splits[split] = dict(line.rstrip("\r\n").split("\t", 1) for line in lines)
     return splits
 
 
@@ -68,7 +68,7 @@ def read_dev_candidates(qids: set[str]) -> dict[str, dict[str, str]]:
     candidates: dict[str, dict[str, str]] = {qid: {} for qid in qids}
     for _, lines in stream_tar(f"{MSMARCO}/top1000.dev.tar.gz"):
         for line in lines:
-            qid, pid, _, text = line.rstrip("\n").split("\t", 3)
+            qid, pid, _, text = line.rstrip("\r\n").split("\t", 3)
             if qid in candidates:
                 candidates[qid][pid] = text
     return candidates
@@ -98,7 +98,7 @@ def read_passages(pids: set[str]) -> dict[str, str]:
     passages = {}
     for _, lines in stream_tar(f"{MSMARCO}/collection.tar.gz"):
         for line in lines:
-            pid, text = line.rstrip("\n").split("\t", 1)
+            pid, text = line.rstrip("\r\n").split("\t", 1)
             if pid in pids:
                 passages[pid] = text
     return passages

@@ -3,10 +3,11 @@ train_queries: 10000
 val_queries: 50
 test_queries: 200
 num_negatives: 7
-batch_queries: 8
-grad_accum_steps: 2
-epochs: 0.4
-log_every: 25
-eval_every: 125
-save_every: 125
-eval_batch_size: 50
+batch_queries: 2  # larger micro-batches make a 16 GB Mac swap
+grad_accum_steps: 4
+epochs: 0.16  # 200 optimizer steps
+lr: 1.0e-4
+log_every: 20
+eval_every: 100
+save_every: 100
+eval_batch_size: 32
