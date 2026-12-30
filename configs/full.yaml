@@ -1,0 +1,13 @@
+# Two T4 GPUs on Kaggle.
+train_queries: 100000
+val_queries: 200
+test_queries: 2000
+loss: listwise
+num_negatives: 7
+batch_queries: 16  # per GPU
+grad_accum_steps: 1  # 32 queries (256 pairs) per optimizer step on two GPUs
+epochs: 2
+lr: 3.0e-5
+log_every: 50
+eval_every: 500
+save_every: 500

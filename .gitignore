@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+runs/
+kaggle/build/
+kaggle/output/
+kaggle.json
+access_token
+.env
+.DS_Store

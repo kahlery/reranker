@@ -1,0 +1,12 @@
+# A few minutes on a laptop. Checks the pipeline; the model is far from fully trained.
+train_queries: 10000
+val_queries: 50
+test_queries: 200
+num_negatives: 7
+batch_queries: 8
+grad_accum_steps: 2
+epochs: 0.4
+log_every: 25
+eval_every: 125
+save_every: 125
+eval_batch_size: 50

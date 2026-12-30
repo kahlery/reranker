@@ -1,0 +1,41 @@
+[project]
+name = "reranker"
+version = "0.1.0"
+description = "An English passage reranker (cross-encoder) fine-tuned with a handwritten PyTorch training loop"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2",
+    "pyyaml>=6",
+    "safetensors>=0.5",
+    "torch>=2.10,<2.15",
+    "transformers>=5,<6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reranker"]
+
+# Linux wheels from PyPI bring several GB of CUDA libraries. Kaggle uses its own preinstalled torch.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
