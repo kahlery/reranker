@@ -42,7 +42,22 @@ Three systems rerank the same candidates: the BM25 order itself, the published
 
 ### Full run
 
-Pending. It has not been run yet.
+6,250 optimizer steps (1.6M pairs, two epochs over 100,000 queries, `configs/full.yaml`) on two Kaggle T4 GPUs in FP16.
+Training took 60 minutes, including validation. 2,000 test queries, 100 candidates each at most:
+
+| System | nDCG@10 | MRR@10 | Latency per query, p50 / p95 |
+| --- | ---: | ---: | ---: |
+| BM25 order | 0.221 | 0.176 | not measured |
+| Published MiniLM-L6 reranker | 0.390 | 0.346 | 80 / 104 ms |
+| This model | 0.331 | 0.283 | 130 / 179 ms |
+
+- The model is clearly better than BM25 and worse than the published reranker, which is also faster: it has 6 layers,
+  this one 12.
+- BM25 finds a relevant passage for 1,243 of the 2,000 queries, so no reranker can score above 0.622 MRR@10 here.
+- The exported checkpoint is from step 2,500, with nDCG@10 of 0.393 on 200 validation queries. From step 1,500 on, the
+  validation score moved between 0.352 and 0.393 without a clear trend, so more steps on the same data would probably
+  not help much.
+- Training speed was 470 to 557 pairs per second on both GPUs together.
 
 ### Smoke run
 
